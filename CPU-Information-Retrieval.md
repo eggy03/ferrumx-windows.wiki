@@ -31,5 +31,5 @@ The `Win32_Processor` class has two functions:
 1. getProcessorList()
 2. getCurrentProcessor(String deviceID)
 
-getProcessorList() fetches a list of IDs for the CPUs physically available in your system.
-getCurrentProcessor(String deviceID) iterates through each CPUID and collects a handful of properties and their values
+`getProcessorList()` fetches a list of IDs for the CPUs physically available in your system.
+`getCurrentProcessor(String deviceID)` iterates through each CPUID and collects a handful of properties and their values
