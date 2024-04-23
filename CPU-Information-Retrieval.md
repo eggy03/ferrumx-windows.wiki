@@ -2,7 +2,7 @@ This page showcases how to utilize the Win32_Processor class to gather CPU infor
 
 Take a look at the following code:
 
-```
+```java
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
