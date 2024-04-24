@@ -35,6 +35,8 @@ The `Win32_Processor` class has two functions:
 `getProcessorList()` fetches a list of IDs for the CPUs physically available in your system.
 `getCurrentProcessor(String deviceID)` iterates through each CPUID and collects a handful of properties and their values
 
+Learn more about [Win32_Processor](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_Processor.html)
+
 ### PART 2: CPU Cache Info retrieval
 Now, take a look at this code:
 
@@ -73,7 +75,6 @@ The Win32_AssociatedProcessorMemory class has 1 function:
 The Win32_CacheMemory class has 1 function:
 1. `getCPUCache(String cacheID)`
 
+Learn more about [Win32_AssociatedProcessorMemory](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_AssociatedProcessorMemory.html) and [Win32_CacheMemory](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_CacheMemory.html)
 
 For each `cpuID` fetched by `Win32_Processor.getProcessorList()`, `Win32_AssociatedProcessorMemory` fetches all the CPU Cache ID's found in a particular CPU of the given ID. Those IDs are then passed on to `Win32_CacheMemory.getCPUCache` to fetch Cache information for each CPU.
-
-More information about these classes can be found in the [Documentation](https://egg-03.github.io/FerrumX-Documentation/)
