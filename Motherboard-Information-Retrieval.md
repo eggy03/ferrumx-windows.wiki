@@ -1,4 +1,4 @@
-This page showcases how to utilize the Win32_Motherboard class to gather Motherboard information within your Java application.
+This page showcases how to utilize the `Win32_Baseboard` class to gather Motherboard information within your Java application.
 
 Take a look at the following code:
 
@@ -24,3 +24,5 @@ The `Win32_Motherboard` class has one function:
 1. getMotherboard()
 
 `getMotherboard()` fetches few properties of your motherboard
+
+To learn more, check out [Win32_Baseboard](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_Baseboard.html)
