@@ -35,10 +35,14 @@ public class DiskDriveTest {
 }
 ```
 
-The `Win32_PhysicalMemory` class has two functions:
-1. [getTag()](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_PhysicalMemory.html#getTag())
-2. [getMemory](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_PhysicalMemory.html#getMemory(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) memoryID)
+The `Win32_DiskDrive` class has two functions:
+1. [getDriveID()](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_DiskDrive.html#getDriveID())
+2. [getDrive(String driveID)](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_DiskDrive.html#getDrive)
 
-`getTag()` fetches a list of all physical memory IDs installed in your system while `getMemory()` iterates through all these IDs and fetches properties for each of those IDs
+The `Win32_DiskDriveToDiskPartition` class has one function:
+1. [getPartitionList(String driveID)](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/operating_system/Win32_DiskDriveToDiskPartition.html#getPartitionList)
 
-To learn more, check out [Win32_PhysicalMemory](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_PhysicalMemory.html)
+The `Win32_LogicalDiskToPartition` class has one function:
+1. [getDriveLetter(String partitionID)](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/operating_system/Win32_LogicalDiskToPartition.html#getDriveLetter)
+
+To learn more, check out
