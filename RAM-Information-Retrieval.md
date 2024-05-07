@@ -30,6 +30,6 @@ The `Win32_PhysicalMemory` class has two functions:
 1. [getTag()](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_PhysicalMemory.html#getTag())
 2. [getMemory](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_PhysicalMemory.html#getMemory(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) memoryID)
 
-`getTag()` fetches a list of all physical memory IDs instaleld in your system while `getMemory()` iterates through all these IDs and fetches properties for each of those IDs
+`getTag()` fetches a list of all physical memory IDs installed in your system while `getMemory()` iterates through all these IDs and fetches properties for each of those IDs
 
 To learn more, check out [Win32_PhysicalMemory](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_PhysicalMemory.html)
