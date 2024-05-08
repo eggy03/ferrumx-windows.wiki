@@ -45,4 +45,10 @@ The `Win32_DiskDriveToDiskPartition` class has one function:
 The `Win32_LogicalDiskToPartition` class has one function:
 1. [getDriveLetter(String partitionID)](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/operating_system/Win32_LogicalDiskToPartition.html#getDriveLetter)
 
-To learn more, check out
+
+* `getDriveID()` fetches the IDs of all the storage devices connected to your system (except the network drives).
+* for each driveID, `getDrive(String driveID)` fetches the properties of the current driveID passed as a parameter.
+* the driveID is also passed as a parameter to `getPartitionList(String driveID)` which fetches a list of partitionID s for the selected driveID.
+* the partitionID is then passed as a parameter to `getDriveLetter(String partitionID)` which assigns drive letters to the partition.
+
+To learn more, check out [Win32_DiskDrive](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_DiskDrive.html), [Win32_DiskDriveToDiskPartition](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/operating_system/Win32_DiskDriveToDiskPartition.html) and [Win32_LogicalDiskToPartition](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/operating_system/Win32_LogicalDiskToPartition.html)
