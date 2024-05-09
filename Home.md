@@ -6,7 +6,7 @@ Welcome to the FerrumX Wiki! Here, you'll find comprehensive code examples and r
 ## Getting Started:
 
 ### Pre-built Class Index
-This Index will take you to specific parts of the wiki where you can see code examples for the pre-built classes and thier functions
+This Index will take you to specific parts of the wiki where you can see code examples for the pre-built classes and their functions
 * [CPU](https://github.com/Egg-03/FerrumX/wiki/CPU-Information-Retrieval)
 * [Motherboard](https://github.com/Egg-03/FerrumX/wiki/Motherboard-Information-Retrieval)
 * [BIOS](https://github.com/Egg-03/FerrumX/wiki/BIOS-Information-Retrieval)
