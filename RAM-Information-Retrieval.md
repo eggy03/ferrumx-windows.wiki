@@ -1,4 +1,4 @@
-This page showcases how to utilize the `Win32_PhysicalMemory` class to gather BIOS information within your Java application.
+This page showcases how to utilize the `Win32_PhysicalMemory` class to gather Memory information within your Java application.
 
 Take a look at the following code:
 
