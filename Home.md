@@ -5,7 +5,7 @@ Welcome to the FerrumX Wiki! Here, you'll find comprehensive code examples and r
 
 ## Getting Started:
 
-### Pre-built Class Index
+### Getting parsed information with pre-built classes
 This Index will take you to specific parts of the wiki where you can see code examples for the pre-built classes and their functions
 * [CPU](https://github.com/Egg-03/FerrumX/wiki/CPU-Information-Retrieval)
 * [Motherboard](https://github.com/Egg-03/FerrumX/wiki/Motherboard-Information-Retrieval)
@@ -21,12 +21,18 @@ This Index will take you to specific parts of the wiki where you can see code ex
 * [Time-Zone](https://github.com/Egg-03/FerrumX/wiki/Time-Zone-Retrieval)
 * [User](https://github.com/Egg-03/FerrumX/wiki/User-Information-Retrieval)
 
-### Custom-class guide
+***
 
-TO-DO
+### Getting parsed information from classes, not implemented by default
+This will point you to the classes built for parsing information from WMI Classes not called by the pre-built classes of the wrapper.
+> TO-DO
+
+
+***
 
 ### GUI Report Tool guide
 
-TO-DO
+> TO-DO
 
 
+***
