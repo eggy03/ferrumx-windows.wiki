@@ -1,1 +1,0 @@
-This sidebar will explore how you can use the main functions available in the wrapper to call other Win32 classes
