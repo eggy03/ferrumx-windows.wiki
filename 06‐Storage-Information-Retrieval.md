@@ -36,14 +36,14 @@ public class DiskDriveTest {
 ```
 
 The `Win32_DiskDrive` class has two functions:
-1. [getDriveID()](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_DiskDrive.html#getDriveID())
-2. [getDrive(String driveID)](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_DiskDrive.html#getDrive)
+1. [getDriveID](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_DiskDrive.html#getDriveID())()
+2. [getDrive](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_DiskDrive.html#getDrive(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) driveID)
 
 The `Win32_DiskDriveToDiskPartition` class has one function:
-1. [getPartitionList(String driveID)](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/operating_system/Win32_DiskDriveToDiskPartition.html#getPartitionList)
+1. [getPartitionList](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/operating_system/Win32_DiskDriveToDiskPartition.html#getPartitionList(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) driveID)
 
 The `Win32_LogicalDiskToPartition` class has one function:
-1. [getDriveLetter(String partitionID)](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/operating_system/Win32_LogicalDiskToPartition.html#getDriveLetter)
+1. [getDriveLetter](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/operating_system/Win32_LogicalDiskToPartition.html#getDriveLetter(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) partitionID)
 
 
 * `getDriveID()` fetches the IDs of all the storage devices connected to your system (except the network drives).
