@@ -28,7 +28,7 @@ public class OSTest {
 
 The `Win32_OperatingSystem` class has two functions:
 1. [getOSList](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/operating_system/Win32_OperatingSystem.html#getOSList())()
-2. [getOSInfo(String OSName)](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/operating_system/Win32_OperatingSystem.html#getOSInfo)
+2. [getOSInfo](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/operating_system/Win32_OperatingSystem.html#getOSInfo(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) OSName)
 
 `getOSList` fetches a list of all Operating Systems installed in your system while `getOSInfo` iterates through all these OS Names and fetches properties for each of those OSes.
 
