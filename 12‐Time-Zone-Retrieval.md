@@ -22,7 +22,7 @@ public class TimeZoneTest {
 ```
 
 The `Win32_TimeZone` class has one function:
-1. [getOSTimeZone()](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/operating_system/Win32_TimeZone.html#getOSTimeZone())
+1. [getOSTimeZone](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/operating_system/Win32_TimeZone.html#getOSTimeZone())()
 
 `getOSTimeZone()` fetches few properties about the System TimeZone in the form of a Map, which you can iterate to get all the properties and their values.
 
