@@ -14,3 +14,20 @@ The CIM_ML class has two functions:
 We'll see the usage of these functions in the Example section. For more information on CIM_SL, visit the [documentation](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/formatter/cim/CIM_SL.html)
 
 ## Examples
+Let us take the example of [Win32_MotherboardDevice](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-motherboarddevice) class
+We'll use the CIM_SL's `get()` function to retrieve the property called: _**"PNPDeviceID".**_
+
+```java
+import java.io.IOException;
+
+import com.ferrumx.formatter.cim.CIM_SL;
+
+public class Win32_MotherboardDevice {
+
+	public static void main(String[] args) throws IndexOutOfBoundsException, IOException {
+		String ID = CIM_SL.get("Win32_MotherboardDevice", "PNPDeviceID");
+		System.out.println(ID);
+	}
+}
+```
+This code will output your motherboard's PNP Device ID in the form of String.
