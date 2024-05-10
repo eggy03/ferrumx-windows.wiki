@@ -27,8 +27,8 @@ public class VideoControllerTest {
 ```
 
 The `Win32_VideoController` class has two functions:
-1. [getGPU(String gpuID)](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_VideoController.html#getGPU)
-2. [getGPUID()](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_VideoController.html#getGPUID())
+1. [getGPUID](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_VideoController.html#getGPUID())()
+2. [getGPU](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_VideoController.html#getGPU(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) gpuID)
 
 `getGPUID()` fetches a list of all GPUs installed in your system while `getGPU` iterates through all these IDs and fetches properties for each of those IDs
 
