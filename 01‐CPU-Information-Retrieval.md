@@ -29,8 +29,8 @@ public class CPUTest {
 ```
 
 The `Win32_Processor` class has two functions:
-1. getProcessorList()
-2. getCurrentProcessor(String deviceID)
+1. [getProcessorList](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_Processor.html#getProcessorList())()
+2. [getCurrentProcessor](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_Processor.html#getCurrentProcessor(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) deviceID)
 
 `getProcessorList()` fetches a list of IDs for the CPUs physically available in your system.
 `getCurrentProcessor(String deviceID)` iterates through each CPUID and collects a handful of properties and their values
