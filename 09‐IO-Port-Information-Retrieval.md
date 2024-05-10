@@ -27,8 +27,8 @@ public class IOPortTest {
 ```
 
 The `Win32_PortConnector` class has two functions:
-1. [getBaseboardPortID()](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_PortConnector.html#getBaseboardPortID())
-2. [getBaseboardPorts(String portID)](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_PortConnector.html#)
+1. [getBaseboardPortID](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_PortConnector.html#getBaseboardPortID())()
+2. [getBaseboardPorts](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_PortConnector.html#getBaseboardPorts(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) portID)
 
 `getBaseboardPortID()` fetches a list of all physical port IDs found in your motherboard while `getBaseboardPorts(String portID)` iterates through all these IDs and fetches properties for each of those IDs
 
