@@ -28,8 +28,8 @@ public class SoundDeviceTest {
 ```
 
 The `Win32_SoundDevice` class has two functions:
-1. [getSoundDeviceID()](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_SoundDevice.html#getSoundDeviceID())
-2. [getCurrentAudioDevice(String deviceID)](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_SoundDevice.html#getCurrentAudioDevice)
+1. [getSoundDeviceID](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_SoundDevice.html#getSoundDeviceID())()
+2. [getCurrentAudioDevice](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_SoundDevice.html#getCurrentAudioDevice(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) deviceID)
 
 `getSoundDeviceID()` fetches a list of all physical audio driver IDs found in your system while `getCurrentAudioDevice(String deviceID)` iterates through all these IDs and fetches properties for each of those audio driver IDs
 
