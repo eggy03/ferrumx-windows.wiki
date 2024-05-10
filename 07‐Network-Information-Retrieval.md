@@ -35,14 +35,14 @@ public class NetworkTest {
 ```
 
 The `Win32_NetowrkAdapter` class has two functions:
-1. [getDeviceIDList()](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_NetworkAdapter.html#getDeviceIDList())
-2. [getNetworkAdapters(String deviceID)](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_NetworkAdapter.html#getNetworkAdapters)
+1. [getDeviceIDList](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_NetworkAdapter.html#getDeviceIDList())()
+2. [getNetworkAdapters](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_NetworkAdapter.html#getNetworkAdapters(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) deviceID)
 
 The `Win32_NetworkAdapterConfiguration` class has one function:
-1. [getAdapterConfiguration(String adapterIndex)](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/networking/Win32_NetworkAdapterConfiguration.html#getAdapterConfiguration)
+1. [getAdapterConfiguration](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/networking/Win32_NetworkAdapterConfiguration.html#getAdapterConfiguration(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) adapterIndex)
 
 The `Win32_NetworkAdapterSetting` class has one function:
-1. [getIndex(String deviceID)](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/networking/Win32_NetworkAdapterSetting.html#getIndex)
+1. [getIndex](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/networking/Win32_NetworkAdapterSetting.html#getIndex(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) deviceID)
 
 * `getDeviceIDList()` fetches the _**IDs**_ of all the network adapters that are active and are connected to your system. 
 * for each deviceID, `getNetworkAdapters(String driveID)` fetches the properties of the current network adapter passed as a parameter.
