@@ -20,7 +20,7 @@ public class BIOSTest {
 ```
 
 The `Win32_BIOS` class has one function:
-1. getPrimaryBIOS()
+1. [getPrimaryBIOS](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_BIOS.html#getPrimaryBIOS())()
 
 `getPrimaryBIOS()` fetches few properties of your main BIOS in the form of a Map, which you can iterate to get all the properties and their values.
 
