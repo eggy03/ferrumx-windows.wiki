@@ -25,7 +25,7 @@ This Index will take you to specific parts of the wiki where you can see code ex
 
 ### Getting parsed information from classes, not implemented by default
 This will point you to the classes built for parsing information from WMI Classes not called by the pre-built classes of the wrapper.
-> TO-DO
+* [CIM_SL](https://github.com/Egg-03/FerrumX/wiki/14%E2%80%90CIM_SL)
 
 
 ***
