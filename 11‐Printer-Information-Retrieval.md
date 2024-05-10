@@ -28,8 +28,8 @@ public class PrinterTest {
 ```
 
 The `Win32_Printer` class has two functions:
-1. [getDeviceIDList()](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_Printer.html#getDeviceIDList())
-2. [getCurrentPrinter(String deviceID)](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_Printer.html#getCurrentPrinter)
+1. [getDeviceIDList](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_Printer.html#getDeviceIDList())()
+2. [getCurrentPrinter](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_Printer.html#getCurrentPrinter(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) deviceID)
 
 `getDeviceIDList()` fetches a list of all printer IDs found in your system while `getCurrentPrinter(String deviceID)` iterates through all these IDs and fetches properties for each of those printers.
 
