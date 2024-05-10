@@ -30,4 +30,25 @@ public class Win32_MotherboardDevice {
 	}
 }
 ```
-This code will output your motherboard's PNP Device ID in the form of String.
+This code will query "Win32_MotherboardDevice" class and fetch the value of the property "PNPDeviceID".
+
+Now, for our next function, we'll take the example of [Win32_PhysicalMemory](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-physicalmemory).
+Let's say, Win32_PhysicalMemory has identified that there are two RAM sticks in your device and their **_"Tag"_** properties are identified to be _"Physical Memory 0"_ and _"Physical Memory 2"_ respectively. Now, say you want to determine the **"Capacity"** property of of Physical Memory 2. Take a look at the following code:
+
+```java
+import java.io.IOException;
+
+import com.ferrumx.formatter.cim.CIM_SL;
+
+public class Win32_PhysicalMemory {
+
+	public static void main(String[] args) throws IndexOutOfBoundsException, IOException {
+		String memoryCapacity = CIM_SL.getWhere("Win32_PhysicalMemory","Tag", "Physical Memory 2", "Capacity");
+		System.out.println(memoryCapacity);
+	}
+
+}
+
+```
+
+`CIM_SL.getWhere("Win32_PhysicalMemory","Tag", "Physical Memory 2", "Capacity");` This roughly translates to: Get "Capacity" of the RAM Stick whose "Tag" is "Physical Memory 2", in "Win32_PhysicalMemory" class.
