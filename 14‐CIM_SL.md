@@ -12,3 +12,5 @@ The CIM_ML class has two functions:
 * [getWhere](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/formatter/cim/CIM_SL.html#getWhere(java.lang.String,java.lang.String,java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) WMI_Class, [String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) whereCondition, [String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) WMI_Attribute)
 
 We'll see the usage of these functions in the Example section. For more information on CIM_SL, visit the [documentation](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/formatter/cim/CIM_SL.html)
+
+## Examples
