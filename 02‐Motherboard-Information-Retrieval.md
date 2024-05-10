@@ -21,7 +21,7 @@ public class MotherboardTest {
 ```
 
 The `Win32_Motherboard` class has one function:
-1. getMotherboard()
+1. [getMotherboard](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_Baseboard.html#getMotherboard())()
 
 `getMotherboard()` fetches few properties of your motherboard
 
