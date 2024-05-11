@@ -52,8 +52,8 @@ public class CIM_ML_Test {
 
 	public static void main(String[] args) throws IndexOutOfBoundsException, IOException {
 		List<String> adapterList = CIM_ML.getID("Win32_NetworkAdapter", "DeviceID");
-		for(String list: adapterList) {
-			System.out.println("Adapter: "+list);
+		for(String currentAdapterID: adapterList) {
+			System.out.println("Adapter: "+currentAdapterID);
 		}
 	}
 }
@@ -66,3 +66,44 @@ The above code block provides the following output (Results may vary by system):
 There seems to be 14 adapters in total, some physical, rest virtual, some enabled, the rest disabled, some with internet enabled, the rest, with internet disabled, each having their own set of properties.
 `CIM_ML.getID()` has fetched the list of all adapter IDs without any sort of filterting conditions.
 
+Now, let's apply some filters to it. Look at the following code:
+```java
+List<String> adapterList = CIM_ML.getIDWhere("Win32_NetworkAdapter", "NetEnabled", "True", "DeviceID");
+		for(String currentAdapterID: adapterList) {
+			System.out.println("Adapter: "+currentAdapterID);
+		}
+```
+This is similar to what `getID()` did previously, but we have enabled a filter `NetEnabled=True`. This will output only those IDs which are actively connected to the internet as shown below:
+
+![image](https://github.com/Egg-03/FerrumX/assets/111327101/21708c9c-7577-423f-869f-fd4819c74a7b)
+
+Let's now print the properties of these two adapters:
+We'll throw in the above two deviceIDs and print only their properties. For this, we'll use `CIM_ML.getWhere()`. To print the properties of all the adapters, without filters, you can just use `CIM_ML().get`. You don't have to put the IDs of the adapters in this case.
+```java
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+
+import com.ferrumx.formatter.cim.CIM_ML;
+
+public class CIM_ML_Test {
+
+	public static void main(String[] args) throws IndexOutOfBoundsException, IOException {
+		List<String> adapterList = CIM_ML.getIDWhere("Win32_NetworkAdapter", "NetEnabled", "True", "DeviceID");
+		for(String currentAdapterID: adapterList) {
+			System.out.println("Adapter: "+currentAdapterID);
+			
+			Map<String, String>adapterProperties = CIM_ML.getWhere("Win32_NetworkAdapter", "DeviceID", currentAdapterID, "Name, Description, PNPDeviceID, Installed, NetEnabled, NetConnectionID, PhysicalAdapter, TimeOfLastReset");
+			for(Map.Entry<String, String> property: adapterProperties.entrySet()) {
+				System.out.println(property.getKey()+": "+property.getValue());
+			}
+			System.out.println();
+		}
+	}
+}
+```
+This outputs the following:
+
+![image](https://github.com/Egg-03/FerrumX/assets/111327101/3cac8046-c243-47b3-8dda-bb248adfe49b)
+
+The `CIM_ML.getWhere("Win32_NetworkAdapter", "DeviceID", currentAdapterID, "Name, Description, PNPDeviceID, Installed, NetEnabled, NetConnectionID, PhysicalAdapter, TimeOfLastReset");` throws in the filter `DeviceID=currentAdapterID` which are the IDs obtained when the filter `NetEnabled=True` was thrown in `CIM_ML.getIDWhere()`.
