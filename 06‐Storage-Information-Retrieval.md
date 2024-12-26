@@ -8,8 +8,8 @@ import java.util.List;
 import java.util.Map;
 
 import com.ferrumx.system.hardware.Win32_DiskDrive;
-import com.ferrumx.system.operating_system.Win32_DiskDriveToDiskPartition;
-import com.ferrumx.system.operating_system.Win32_LogicalDiskToPartition;
+import com.ferrumx.system.associatedclasses.Win32_DiskDriveToDiskPartition;
+import com.ferrumx.system.associatedclasses.Win32_LogicalDiskToPartition;
 
 public class DiskDriveTest {
 
