@@ -29,10 +29,3 @@ This will point you to the classes built for parsing information from WMI Classe
 * [CIM_ML](https://github.com/Egg-03/FerrumX/wiki/15%E2%80%90CIM_ML)
 
 ***
-
-### GUI Report Tool guide
-
-> TO-DO
-
-
-***
