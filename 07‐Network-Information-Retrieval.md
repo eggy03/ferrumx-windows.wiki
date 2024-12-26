@@ -8,7 +8,7 @@ import java.util.Map;
 
 import com.ferrumx.system.hardware.Win32_NetworkAdapter;
 import com.ferrumx.system.networking.Win32_NetworkAdapterConfiguration;
-import com.ferrumx.system.networking.Win32_NetworkAdapterSetting;
+import com.ferrumx.system.associatedclasses.Win32_NetworkAdapterSetting;
 
 public class NetworkTest {
 	public static void main(String[] args) throws Exception, IndexOutOfBoundsException {
