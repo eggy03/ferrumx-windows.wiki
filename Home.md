@@ -1,3 +1,5 @@
+## WARNING: Outdated, will be updated soon
+
 Welcome to the FerrumX Wiki! Here, you'll find comprehensive code examples and resources to help you effectively utilize the FerrumX library for retrieving hardware and network information on Windows systems.
 
 1. There are code examples on how to call pre-developed classes and functions to get the system information you need.
