@@ -1,4 +1,3 @@
-## About
 In all our previous examples, we have used methods which automatically manage initialization and un-initialization of Powershell sessions internally.
 However, there could be cases where you need to re-use a Powershell session, for say multiple queries in a single session, you can do so via an example provided below.
 
