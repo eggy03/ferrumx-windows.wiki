@@ -1,52 +1,69 @@
-This page showcases how to utilize the `Win32_NetworkAdapter`, `Win32_NetworkAdapterConfiguration` and `Win32_NetworkAdapterSetting` classes to gather Network information within your Java application.
+This page showcases how to utilize the `Win32_NetworkAdapter` and `Win32_NetworkAdapterConfiguration` classes to gather Network information within your Java application.
 
 Take a look at the following code:
 
+### A- Network Adapter Information Retrieval
 ```java
+package io.github.eggy03.ferrumx.example.network;
+
+import lombok.extern.slf4j.Slf4j;
+import io.github.eggy03.ferrumx.core.entity.network.NetworkAdapter;
+import io.github.eggy03.ferrumx.core.service.network.NetworkAdapterService;
+
 import java.util.List;
-import java.util.Map;
 
-import com.ferrumx.system.hardware.Win32_NetworkAdapter;
-import com.ferrumx.system.networking.Win32_NetworkAdapterConfiguration;
-import com.ferrumx.system.associatedclasses.Win32_NetworkAdapterSetting;
+/**
+ * Example class demonstrating how to fetch and display network adapter information
+ * using {@link NetworkAdapterService}.
+ * <p>
+ * This class retrieves a list of {@link NetworkAdapter} objects and logs their JSON
+ * representation.
+ * </p>
+ * Individual attributes of each {@link NetworkAdapter} object can be accessed
+ * via their getter methods.
+ */
+@Slf4j
+public class NetworkAdapterExample {
 
-public class NetworkTest {
-	public static void main(String[] args) throws Exception, IndexOutOfBoundsException {
-		List<String> deviceIDs = Win32_NetworkAdapter.getDeviceIDList();
-		Map<String, String> networkAdapter;
-		Map<String, String> networkAdapterConfiguration;
-		String index = "";
-		
-		System.out.println(deviceIDs);
-		
-		for(String currentID : deviceIDs) {
-			networkAdapter = Win32_NetworkAdapter.getNetworkAdapters(currentID);
-			index = Win32_NetworkAdapterSetting.getIndex(currentID);
-			networkAdapterConfiguration = Win32_NetworkAdapterConfiguration.getAdapterConfiguration(index);
-			for(Map.Entry<String, String> entry: networkAdapter.entrySet())
-				System.out.println(entry.getKey()+": "+entry.getValue());
-			System.out.println();
-			for(Map.Entry<String, String> entry: networkAdapterConfiguration.entrySet())
-				System.out.println(entry.getKey()+": "+entry.getValue());
-			System.out.println();
-		}
-	}
+    public static void main(String[] args) {
+
+        List<NetworkAdapter> networkAdapters = new NetworkAdapterService().get();
+        networkAdapters.forEach(adapter -> log.info("Network Adapter: \n{}", adapter));
+
+        // individual fields are accessible via getter methods
+    }
 }
 ```
 
-The `Win32_NetowrkAdapter` class has two functions:
-1. [getDeviceIDList](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_NetworkAdapter.html#getDeviceIDList())()
-2. [getNetworkAdapters](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_NetworkAdapter.html#getNetworkAdapters(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) deviceID)
+### B- Network Adapter Configuration Information Retrieval
+```java
+package io.github.eggy03.ferrumx.example.network;
 
-The `Win32_NetworkAdapterConfiguration` class has one function:
-1. [getAdapterConfiguration](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/networking/Win32_NetworkAdapterConfiguration.html#getAdapterConfiguration(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) adapterIndex)
+import lombok.extern.slf4j.Slf4j;
+import io.github.eggy03.ferrumx.core.entity.network.NetworkAdapterConfiguration;
+import io.github.eggy03.ferrumx.core.service.network.NetworkAdapterConfigurationService;
 
-The `Win32_NetworkAdapterSetting` class has one function:
-1. [getIndex](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/networking/Win32_NetworkAdapterSetting.html#getIndex(java.lang.String))([String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) deviceID)
+import java.util.List;
 
-* `getDeviceIDList()` fetches the _**IDs**_ of all the network adapters that are active and are connected to your system. 
-* for each deviceID, `getNetworkAdapters(String driveID)` fetches the properties of the current network adapter passed as a parameter.
-* the driveID is also passed as a parameter to `getIndex(String driveID)` which fetches the _**adapterIndex**_ for the selected deviceID.
-* the index is then passed as a parameter to `getAdapterConfiguration(String adapterIndex)` which fetches the IP, Subnet, DHCP and DNS details for a particular adapter, if it's connected to the Internet.
+/**
+ * Example class demonstrating how to fetch and display network adapter configuration
+ * information using {@link NetworkAdapterConfigurationService}.
+ * <p>
+ * This class retrieves a list of {@link NetworkAdapterConfiguration} objects and logs
+ * their JSON representation.
+ * </p>
+ * Individual attributes of each {@link NetworkAdapterConfiguration} object can be accessed
+ * via their getter methods.
+ */
+@Slf4j
+public class NetworkAdapterConfigExample {
 
-To learn more, check out [Win32_NetworkAdapter](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/hardware/Win32_NetworkAdapter.html), [Win32_NetworkAdapterConfiguration](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/networking/Win32_NetworkAdapterConfiguration.html) and [Win32_NetworkAdapterSetting](https://egg-03.github.io/FerrumX-Documentation/com/ferrumx/system/networking/Win32_NetworkAdapterSetting.html)
+    public static void main(String[] args) {
+
+        List<NetworkAdapterConfiguration> configurationList = new NetworkAdapterConfigurationService().get();
+        configurationList.forEach(config -> log.info("Network Adapter Configuration: \n{}", config));
+
+        // individual fields are accessible via getter methods
+    }
+}
+```
