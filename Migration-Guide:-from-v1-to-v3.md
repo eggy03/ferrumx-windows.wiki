@@ -36,5 +36,27 @@ at the [Releases Page](https://github.com/eggy03/ferrumx-windows/releases) or to
 
 # Migration from v1 to v3
 
-v1 requires JDK 21+
-In v3, this requirement has been adjusted to JDK 8+
+### JDK Version Note
+v1 required JDK21+. With the release of v3, JDK8 is the minimum requirement.
+
+### Dependency Installation
+With v3, the groupId has changed from `io.github.egg-03` in v1 to `io.github.eggy03` in v3 and the artifactId has changed from `ferrum-x` in v1 to `ferrumx-windows` in v3
+
+```xml
+<dependency>
+    <groupId>io.github.eggy03</groupId>
+    <artifactId>ferrumx-windows</artifactId>
+    <version>X.Y.Z</version>
+</dependency>
+```
+
+Replace `X.Y.Z` with the latest version [![Maven Central Version](https://img.shields.io/maven-central/v/io.github.eggy03/ferrumx-windows)](https://central.sonatype.com/artifact/io.github.eggy03/ferrumx-windows)
+
+### Additional Resources
+The migration guide does not include every single detail and does focus on all the new features introduced, such as the [MSFT Classes](https://eggy03.github.io/ferrumx-windows-documentation/io/github/eggy03/ferrumx/windows/mapping/network/package-summary.html) or the [Compound Entity Package](https://eggy03.github.io/ferrumx-windows-documentation/io/github/eggy03/ferrumx/windows/entity/compounded/package-summary.html)
+
+To know more about all the changes introduced, check out the:
+- [Javadocs](https://eggy03.github.io/ferrumx-windows-documentation)
+- [Examples](https://github.com/eggy03/ferrumx-windows-examples)
+- [Releases](https://github.com/eggy03/ferrumx-windows/releases)
+
