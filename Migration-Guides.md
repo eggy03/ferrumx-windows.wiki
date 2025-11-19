@@ -1,7 +1,5 @@
-# Preface
-
+# v1 to v3
 ## Information about v2 and v3
-
 ### About v2 Pre-release
 
 The **2.x** versions (`v2.0.0`–`v2.2.0`) served as **pre-releases** that introduced the new service-layered architecture.
@@ -34,7 +32,7 @@ at the [Releases Page](https://github.com/eggy03/ferrumx-windows/releases) or to
 - Changes from **`v2.2.0` to `v3.0.0`**: [Pull Request #23](https://github.com/eggy03/ferrumx-windows/pull/23)
 
 
-# Migration from v1 to v3
+## Migration from v1 to v3
 
 ### JDK Version Note
 v1 required JDK21+. With the release of v3, JDK8 is the minimum requirement.
