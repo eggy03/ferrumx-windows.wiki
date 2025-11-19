@@ -31,7 +31,7 @@ at the [Releases Page](https://github.com/eggy03/ferrumx-windows/releases) or to
 - Changes from **`v2.0.0` to `v2.0.1`**: [Release Notes for v2.0.1](https://github.com/eggy03/ferrumx-windows/releases/v2.0.1)
 - Changes from **`v2.0.1` to `v2.1.0`**: [Release Notes for v2.1.0](https://github.com/eggy03/ferrumx-windows/releases/v2.1.0)
 - Changes from **`v2.1.0` to `v2.2.0`**: [Release Notes for v2.2.0](https://github.com/eggy03/ferrumx-windows/releases/v2.2.0)
-- Changes from **`v2.2.0` to `v3.0.0`**: [Pull Request #XX]()
+- Changes from **`v2.2.0` to `v3.0.0`**: [Pull Request #23](https://github.com/eggy03/ferrumx-windows/pull/23)
 
 
 # Migration from v1 to v3
