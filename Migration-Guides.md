@@ -58,6 +58,43 @@ To know more about all the changes introduced, check out the:
 - [Examples](https://github.com/eggy03/ferrumx-windows-examples)
 - [Releases](https://github.com/eggy03/ferrumx-windows/releases)
 
+### Example Code
+
+v1.3.7
+```java
+public class Win32DesktopMonitorExample {
+
+    public static void main(String[] args) throws IOException, ShellException, InterruptedException {
+
+        // get a List of all monitor IDs
+        List<String> monitorIdList = Win32_DesktopMonitor.getMonitorID();
+
+        // For each monitorID, fetch a map of its properties
+        for(String monitorId : monitorIdList){
+            Map<String, String> monitorMap = Win32_DesktopMonitor.getMonitorProperties(monitorId);
+            // iterate through the map and print the properties
+            monitorMap.forEach((k, v)-> System.out.println(k+": "+v));
+        }
+    }
+}
+```
+
+v3
+```java
+public class Win32DesktopMonitorExample {
+
+    public static void main(String[] args) {
+
+        // retrieve and print all monitor data using an auto-managed PowerShell session
+        // The "get()" method returns a list of Win32DesktopMonitor entity objects,
+        // and each object’s "toString()" prints its fields in JSON pretty-print format.
+        new Win32DesktopMonitorService()
+                .get()
+                .forEach(monitor -> System.out.println(monitor.toString()));
+    }
+}
+```
+
 ### Principal Changes
 
 Area                  | v1.3.7                                               | v3.0.0
@@ -83,13 +120,15 @@ List<Win32DesktopMonitor> monitorList = new Win32DesktopMonitorService().get();
 
 2) PowerShell Management
 
+In v1, all function calls by created an implicit auto-managed session with no freedom to manually manage a session.
+
 With v3, PowerShell session invocations are powered by [the jPowerShell library](https://github.com/profesorfalken/jPowerShell). Each service in `ferrumx-windows` allows you to use either a self-managed session or an auto-managed session.
 
 - Auto-Managed Session
 ```java
 new Win32DesktopMonitorService().get();
 ```
-The get method automatically manages the session with default configurations so you don't have to
+The get method automatically manages the session with default configurations so you don't have to.
 
 - Self-Managed Session
 All services in `ferrumx-windows` also have a `get(PowerShell)` function that accepts your managed PowerShell session as a parameter. It is your responsibility to create and close the session after the task associated with the session is over, in order to avoid resource leaks.
@@ -102,4 +141,31 @@ try(PowerShell shell = PowerShell.openSession()){
 }
 ```
 
+3) Data Model
 
+In v1, all properties and their values were represented as `Map<String, String>`. This had a major disadvantage as consumers would need to know the exact property name to get it's value. With v3, there are dedicated Win32 entity classes with strongly typed fields with getters, so you don't have to remember what property the library fetches.
+
+v1.3.7
+```java
+List<String> monitorIdList = Win32_DesktopMonitor.getMonitorID();
+Map<String, String> monitorMap = Win32_DesktopMonitor.getMonitorProperties(monitorIdList.get(0));
+monitorMap.get("PNPDeviceID");
+monitorMap.get("Name");
+monitorMap.get("Status");
+```
+
+v3.0.0
+```java
+List<Win32DesktopMonitor> monitorList = new Win32DesktopMonitorService().get();
+Win32DesktopMonitor firstMonitor = monitorList.get(0);
+firstMonitor.getName();
+firstMonitor.getStatus();
+```
+
+4) Naming Conventions
+
+In v1, all classes had the `Win32_` prefix. v3 retains the same convention for the classes ported from v1, but without the `_`. So `Win32_DesktopMonitor` in v1 is now `Win32DesktopMonitor` in v3
+
+5) Exception Handling
+
+In v1, you had to handle `IOException`, `ShellException` and `InterruptedException` manually. In v3 these are handled by the underlying jPowerShell library which wraps it in its own unchecked exception. v3 also uses the `gson` library, so `JsonSyntaxException` is another unchecked exception that would be thrown if the PowerShell's output does not match the expected structure.
