@@ -1,5 +1,7 @@
-# v1 to v3
-## Information about v2 and v3
+# Migration from v1 to v3
+
+This section contains a brief history about v2 and 3 and then the guide for upgrading from v1 to v3.
+
 ### About v2 Pre-release
 
 The **2.x** versions (`v2.0.0`–`v2.2.0`) served as **pre-releases** that introduced the new service-layered architecture.
@@ -35,10 +37,21 @@ at the [Releases Page](https://github.com/eggy03/ferrumx-windows/releases) or to
 ## Migration from v1 to v3
 
 ### JDK Version Note
-v1 required JDK21+. With the release of v3, JDK8 is the minimum requirement.
+
+JDK Requirements
+
+- v1: Required JDK 21+
+
+- v3: Requires JDK 8+
 
 ### Dependency Installation
-With v3, the groupId has changed from `io.github.egg-03` in v1 to `io.github.eggy03` in v3 and the artifactId has changed from `ferrum-x` in v1 to `ferrumx-windows` in v3
+
+The Maven co-ordinates changed in v3
+
+Version | groupId          | artifactId
+--      | --               | --
+v1      | io.github.egg-03 | ferrum-x
+v3      | io.github.eggy03 | ferrumx-windows
 
 ```xml
 <dependency>
@@ -58,7 +71,7 @@ To know more about all the changes introduced, check out the:
 - [Examples](https://github.com/eggy03/ferrumx-windows-examples)
 - [Releases](https://github.com/eggy03/ferrumx-windows/releases)
 
-### Example Code
+### Example Code Comparison
 
 v1.3.7
 ```java
@@ -125,12 +138,14 @@ In v1, all function calls by created an implicit auto-managed session with no fr
 With v3, PowerShell session invocations are powered by [the jPowerShell library](https://github.com/profesorfalken/jPowerShell). Each service in `ferrumx-windows` allows you to use either a self-managed session or an auto-managed session.
 
 - Auto-Managed Session
+
 ```java
 new Win32DesktopMonitorService().get();
 ```
 The get method automatically manages the session with default configurations so you don't have to.
 
 - Self-Managed Session
+
 All services in `ferrumx-windows` also have a `get(PowerShell)` function that accepts your managed PowerShell session as a parameter. It is your responsibility to create and close the session after the task associated with the session is over, in order to avoid resource leaks.
 You can create your own session, either in a try-with-resources block (jPowerShell PowerShell sessions implement Auto-Closeable)
 or manually open and close the session.
