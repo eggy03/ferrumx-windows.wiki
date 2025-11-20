@@ -58,3 +58,48 @@ To know more about all the changes introduced, check out the:
 - [Examples](https://github.com/eggy03/ferrumx-windows-examples)
 - [Releases](https://github.com/eggy03/ferrumx-windows/releases)
 
+### Principal Changes
+
+Area                  | v1.3.7                                               | v3.0.0
+--                    | --                                                   | --
+Entity Access         | Static classes                                       | Service-based 
+PowerShell Management | Implicit session per call                            | Optional persistent session
+Data Model            | Map<String, String>                                  | Strongly-typed entity classes
+Naming Convention     | Mixed prefixes                                       | Mixed prefixes but retains the Win32 prefix like 1.x
+Exception Handling    | 4 checked exceptions                                 | No checked exceptions
+
+1) Entity Access
+
+v1.3.7
+```java
+List<String> monitorIdList = Win32_DesktopMonitor.getMonitorID();
+Map<String, String> monitorMap = Win32_DesktopMonitor.getMonitorProperties(monitorId);
+```
+
+v3.0.0
+```java
+List<Win32DesktopMonitor> monitorList = new Win32DesktopMonitorService().get();
+```
+
+2) PowerShell Management
+
+With v3, PowerShell session invocations are powered by [the jPowerShell library](https://github.com/profesorfalken/jPowerShell). Each service in `ferrumx-windows` allows you to use either a self-managed session or an auto-managed session.
+
+- Auto-Managed Session
+```java
+new Win32DesktopMonitorService().get();
+```
+The get method automatically manages the session with default configurations so you don't have to
+
+- Self-Managed Session
+All services in `ferrumx-windows` also have a `get(PowerShell)` function that accepts your managed PowerShell session as a parameter. It is your responsibility to create and close the session after the task associated with the session is over, in order to avoid resource leaks.
+You can create your own session, either in a try-with-resources block (jPowerShell PowerShell sessions implement Auto-Closeable)
+or manually open and close the session.
+
+```java
+try(PowerShell shell = PowerShell.openSession()){
+   new Win32DesktopMonitorService().get(shell);
+}
+```
+
+
