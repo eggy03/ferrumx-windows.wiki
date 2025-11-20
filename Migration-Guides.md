@@ -23,7 +23,7 @@ It also renames all of the `v2.x` classes to have a `Win32` prefix, similar to t
 - Users on **`v1.3.7`** should **upgrade directly to `v3.0.0`**.
 - The migration guide for migrating to **`v1.3.7` to `v3.0.0`** will be available below
 - No migration guide will be provided for migrating to **`v2.x` to `v3.0.0`**. However, you can check the release notes
-at the [Releases Page](https://github.com/eggy03/ferrumx-windows/releases) or towards the end of this readme to see what changes have been made from `v2` to `v3`.
+at the [Releases Page](https://github.com/eggy03/ferrumx-windows/releases) or towards the end of this guide to see what changes have been made from `v2` to `v3`.
 
 ### Release Changelogs
 
@@ -34,7 +34,7 @@ at the [Releases Page](https://github.com/eggy03/ferrumx-windows/releases) or to
 - Changes from **`v2.2.0` to `v3.0.0`**: [Pull Request #23](https://github.com/eggy03/ferrumx-windows/pull/23)
 
 
-## Migration from v1 to v3
+## Migration Guide
 
 ### JDK Version Note
 
