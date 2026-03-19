@@ -21,7 +21,7 @@ While v2 is publicly available, it is not recommended for general use.
 The breaking change will affect you if and only if your workflow directly mutates the collection returned by the service classes.
 
 
-## Migration Guide (v1 to v3)
+# Migration Guide (v1 to v3)
 
 ### JDK Version Note
 
@@ -172,7 +172,7 @@ In v1, all classes had the `Win32_` prefix. v3 retains the same convention for t
 
 In v1, you had to handle `IOException`, `ShellException` and `InterruptedException` manually. In v3 these are handled by the underlying jPowerShell library which wraps it in its own unchecked exception. v3 also uses the `gson` library, so `JsonSyntaxException` is another unchecked exception that would be thrown if the PowerShell's output does not match the expected structure.
 
-## Migration Guilde (v3 to v4)
+# Migration Guilde (v3 to v4)
 
 - **`v4.0.0`** can be considered as a drop-in replacement for `3.x.x`.
 - The only breaking change is that the service classes now return immutable collections [See PR 26](https://github.com/eggy03/ferrumx-windows/pull/26).
