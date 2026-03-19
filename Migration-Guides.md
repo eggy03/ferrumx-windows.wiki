@@ -1,40 +1,27 @@
-# Migration from v1 to v3
+# Brief history about major releases since v1
 
-This section contains a brief history about v2 and 3 and then the guide for upgrading from v1 to v3.
-
-### About v2 Pre-release
+### About v2
 
 The **2.x** versions (`v2.0.0`–`v2.2.0`) served as **pre-releases** that introduced the new service-layered architecture.
 
 - **`v2.0.0`** was a complete rewrite of the project. See [v2.0.0 pre-release notes](https://github.com/eggy03/ferrumx-windows/releases/tag/v2.0.0)
 - **`v2.1.0`** and **`v2.2.0`** built upon that foundation with architectural enhancements and breaking changes.
 - Each 2.x pre-release was **incompatible** with the others.
-- For details about these breaking changes, see the release notes linked at the end of this document.
 
-These versions are made publicly available but will **no longer be supported** after the release of **`v3.0.0`**.
+While v2 is publicly available, it is not recommended for general use.
 
 ### About v3
-**`v3.0.0`** is the stable release that is built upon the 2.x architecture.  
-It introduces new MSFT classes and re-introduces several entities from **`v1.3.7`** that were not present in the 2.x series.
-It also renames all of the `v2.x` classes to have a `Win32` prefix, similar to the `v1.x` naming convention.
+- **`v3.0.0`** is the stable release that is built upon the 2.x architecture.  
+- It introduces new MSFT classes and re-introduces several entities from **`v1.3.7`** that were not present in the 2.x versions.
+- It also renames all of the `v2.x` classes to have a `Win32` prefix, similar to the `v1.x` naming convention.
 
-### Migration guide info
-
-- Users on **`v1.3.7`** should **upgrade directly to `v3.0.0`**.
-- The migration guide for migrating to **`v1.3.7` to `v3.0.0`** will be available below
-- No migration guide will be provided for migrating to **`v2.x` to `v3.0.0`**. However, you can check the release notes
-at the [Releases Page](https://github.com/eggy03/ferrumx-windows/releases) or towards the end of this guide to see what changes have been made from `v2` to `v3`.
-
-### Release Changelogs
-
-- Changes from **`v1.3.7` to`v2.0.0`**: [Pull Request #20](https://github.com/eggy03/ferrumx-windows/pull/20)
-- Changes from **`v2.0.0` to `v2.0.1`**: [Release Notes for v2.0.1](https://github.com/eggy03/ferrumx-windows/releases/v2.0.1)
-- Changes from **`v2.0.1` to `v2.1.0`**: [Release Notes for v2.1.0](https://github.com/eggy03/ferrumx-windows/releases/v2.1.0)
-- Changes from **`v2.1.0` to `v2.2.0`**: [Release Notes for v2.2.0](https://github.com/eggy03/ferrumx-windows/releases/v2.2.0)
-- Changes from **`v2.2.0` to `v3.0.0`**: [Pull Request #23](https://github.com/eggy03/ferrumx-windows/pull/23)
+### About v4
+- **`v4.0.0`** can be considered as a drop-in replacement for `3.x.x`.
+- The only breaking change is that the service classes now return immutable collections [See PR 26](https://github.com/eggy03/ferrumx-windows/pull/26).
+The breaking change will affect you if and only if your workflow directly mutates the collection returned by the service classes.
 
 
-## Migration Guide
+## Migration Guide (v1 to v3)
 
 ### JDK Version Note
 
@@ -184,3 +171,9 @@ In v1, all classes had the `Win32_` prefix. v3 retains the same convention for t
 5) Exception Handling
 
 In v1, you had to handle `IOException`, `ShellException` and `InterruptedException` manually. In v3 these are handled by the underlying jPowerShell library which wraps it in its own unchecked exception. v3 also uses the `gson` library, so `JsonSyntaxException` is another unchecked exception that would be thrown if the PowerShell's output does not match the expected structure.
+
+## Migration Guilde (v3 to v4)
+
+- **`v4.0.0`** can be considered as a drop-in replacement for `3.x.x`.
+- The only breaking change is that the service classes now return immutable collections [See PR 26](https://github.com/eggy03/ferrumx-windows/pull/26).
+The breaking change will affect you if and only if your workflow directly mutates the collection returned by the service classes.
